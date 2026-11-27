@@ -33,4 +33,5 @@
 
 ## v8 メモ
 - `images/washroom-{720,1220}.{webp,jpg}`：洗面・室内干しの生成画像（実物ではないため「※イメージ」表記）。元画像は `/workspace/modelhouse-assets/washroom-generated-1152.jpg`。実写に差し替える時は同名で置き換え、`index.html` の「※イメージ」を外す。
+- `images/interior-sc-{720,1220}.{webp,jpg}`：SC（靴収納）の生成画像（部屋カード用。実物ではない）。実写に差し替える時は同名で置き換え。
 - 「ページ先頭へ戻る」`.to-top`：600px以上スクロールで表示（`js/main.js` initToTop）。PCはFABの上、スマホは下部バーの上。
