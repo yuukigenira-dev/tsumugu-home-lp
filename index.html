@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;600;700&display=swap">
 <link rel="preload" as="image" type="image/webp"
-      imagesrcset="images/fv-bg-720.webp 720w, images/fv-bg-1440.webp 1440w"
+      imagesrcset="images/fv-bg-720.webp?v=2 720w, images/fv-bg-1440.webp?v=2 1440w"
       imagesizes="(min-width: 1024px) 48vh, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/styles.css?v=3">
+<link rel="stylesheet" href="css/styles.css?v=4">
 <link rel="stylesheet" href="css/motion.css">
 <!-- モーション用：JSが動く環境でだけ .js を付ける（JS無効なら全て表示）。5秒たってもモーションJSが起動しなければ全表示に戻す -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("motion-ready"))c.add("motion-off")},5000)</script>
@@ -75,23 +75,23 @@
 </svg>
 
 <div class="fv" id="top">
-  <!-- FV：文字なし背景（images/fv-bg-*）＋HTML文字。デザイン原画（Photoshop）は firstview_v2.jpg（1440×2999）。
+  <!-- FV：文字なし背景（images/fv-bg-*、和室から見たLDKの生活感写真・生成イメージ）＋HTML文字。原画 1440×2999。
        ▼ 切り替え：文字入り1枚モードにするには、styles.css の「FV表示モード」の2行を入れ替える（既定＝HTML文字版） -->
   <div class="fv__stage">
     <picture>
       <!-- タブレット（600〜1023px）：タブレット用の写真（文字なし・1600×2773）。文字の位置は styles.css「v10 タブレット用FV」 -->
-      <source media="(min-width: 600px) and (max-width: 1023px)" type="image/webp" srcset="images/fv-tab-800.webp 800w, images/fv-tab-1600.webp 1600w" sizes="min(100vw, 720px)">
-      <source media="(min-width: 600px) and (max-width: 1023px)" srcset="images/fv-tab-800.jpg 800w, images/fv-tab-1600.jpg 1600w" sizes="min(100vw, 720px)">
-      <source type="image/webp" srcset="images/fv-bg-720.webp 720w, images/fv-bg-1440.webp 1440w" sizes="(min-width: 1024px) 48vh, 100vw">
-      <img class="fv__img" src="images/fv-bg-720.jpg" srcset="images/fv-bg-720.jpg 720w, images/fv-bg-1440.jpg 1440w" sizes="(min-width: 1024px) 48vh, 100vw"
+      <source media="(min-width: 600px) and (max-width: 1023px)" type="image/webp" srcset="images/fv-tab-800.webp?v=2 800w, images/fv-tab-1600.webp?v=2 1600w" sizes="min(100vw, 720px)">
+      <source media="(min-width: 600px) and (max-width: 1023px)" srcset="images/fv-tab-800.jpg?v=2 800w, images/fv-tab-1600.jpg?v=2 1600w" sizes="min(100vw, 720px)">
+      <source type="image/webp" srcset="images/fv-bg-720.webp?v=2 720w, images/fv-bg-1440.webp?v=2 1440w" sizes="(min-width: 1024px) 48vh, 100vw">
+      <img class="fv__img" src="images/fv-bg-720.jpg?v=2" srcset="images/fv-bg-720.jpg?v=2 720w, images/fv-bg-1440.jpg?v=2 1440w" sizes="(min-width: 1024px) 48vh, 100vw"
            width="720" height="1500" fetchpriority="high" decoding="async" alt="">
     </picture>
     <!-- 文字入り1枚モード用（既定では非表示・読み込みもしない） -->
     <picture class="fv__comp">
-      <source type="image/webp" srcset="images/fv-comp-720.webp 720w, images/fv-comp-1440.webp 1440w" sizes="(min-width: 1024px) 48vh, 100vw">
-      <img src="images/fv-comp-720.jpg" srcset="images/fv-comp-720.jpg 720w, images/fv-comp-1440.jpg 1440w" sizes="(min-width: 1024px) 48vh, 100vw"
+      <source type="image/webp" srcset="images/fv-comp-720.webp?v=2 720w, images/fv-comp-1440.webp?v=2 1440w" sizes="(min-width: 1024px) 48vh, 100vw">
+      <img src="images/fv-comp-720.jpg?v=2" srcset="images/fv-comp-720.jpg?v=2 720w, images/fv-comp-1440.jpg?v=2 1440w" sizes="(min-width: 1024px) 48vh, 100vw"
            width="720" height="1500" loading="lazy" decoding="async"
-           alt="白い壁と黒い屋根のモデルハウス「みまもりの家」の前を歩く親子3人。「キッチンから、ぜんぶ見える。」「子どもの声が、いつも届く日常。」みまもりの家 モデルハウスOPEN。12月12日(土)・13日(日)・19日(土)・20日(日) 完成見学会開催。">
+           alt="イメージ。和室から見たLDKで、キッチンに立つ家族と、畳際のラグで遊ぶ子ども。「キッチンから、ぜんぶ見える。」「子どもの声が、いつも届く日常。」みまもりの家 モデルハウスOPEN。12月12日(土)・13日(日)・19日(土)・20日(日) 完成見学会開催。">
     </picture>
     <!-- 下部の文字（ステージ基準＝画像と同じ位置に載る） -->
     <div class="fv__text fv__bottom">
@@ -103,8 +103,9 @@
         <p class="fv__date-t">完成見学会開催</p>
       </div>
     </div>
+    <p class="fv__note">イメージ</p>
   </div>
-  <!-- 縦書き（コンテナ基準：短い画面では画像が上にずれるため、上端を確保して家族に重ねない） -->
+  <!-- 縦書き（コンテナ基準：短い画面では画像が上にずれるため、上端を確保して人物に重ねない） -->
   <p class="fv__text fv__tate"><span>キッチンから、</span><span>ぜんぶ見える。</span></p>
 </div>
 

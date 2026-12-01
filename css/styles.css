@@ -547,7 +547,7 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
   height:calc(100vh - var(--hdr) - var(--bar-h));height:calc(100svh - var(--hdr) - var(--bar-h) - env(safe-area-inset-bottom));min-height:360px;
   --w:max(100cqw, calc(100cqh * 1440 / 2999));            /* 画像（ステージ）の表示幅 */
   --u:calc(var(--w) / 1440);                                /* 原画1pxぶん */
-  --st:min(0px, calc(100cqh - var(--w) * 1.975));          /* ステージ上端（日付枠の下に約14px分の余白を残し、それより下の芝生は切ってよい） */
+  --st:min(0px, calc(100cqh - var(--w) * 1.975));          /* ステージ上端（日付枠の下に約14px分の余白を残し、それより下は切ってよい） */
   --tk:1}
 .fv__stage{position:absolute;left:50%;top:var(--st);width:var(--w);height:calc(var(--w) * 2999 / 1440);transform:translateX(-50%)}
 .fv__stage picture{position:absolute;inset:0;display:block}
@@ -564,8 +564,9 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 /* 縦書き2列（右列：キッチンから、／左列：ぜんぶ見える。） */
 .fv__tate{position:absolute;z-index:2;margin:0;writing-mode:vertical-rl;white-space:nowrap;height:max-content;width:max-content;
   font-size:calc(var(--u) * 107.5 * var(--tk));line-height:1.367;letter-spacing:0;
-  left:calc(50% - var(--u) * 0.5);transform:translateX(-50%);
-  top:max(calc(var(--u) * 28), calc(var(--st) + var(--u) * 317))}
+  /* 見本（layout-sample-with-text.jpg）実測：左1063・上250。右上の壁と冷蔵庫の上。中央に置くと人物に重なる */
+  left:calc(50% - var(--w) / 2 + var(--u) * 1063);transform:none;
+  top:max(calc(var(--u) * 28), calc(var(--st) + var(--u) * 250))}
 .fv__tate span{display:block}
 /* v8 縦書きキャッチのみ影を強める（タイトル・他の文字は従来のまま）：締まった濃い芯の影＋広いやわらかい影。1px≒3.6u（390幅時） */
 .fv__tate{text-shadow:0 calc(var(--u)*4) calc(var(--u)*11) rgba(40,30,20,.55),
@@ -581,6 +582,10 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
   filter:drop-shadow(calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*6) rgba(0,0,0,.5))}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.fv__name-g{-webkit-text-fill-color:currentColor}}
 .fv__bottom{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* 生成画像の小さな注記。日付枠の右、390幅でも切れない位置 */
+.fv__note{position:absolute;z-index:2;margin:0;right:calc(var(--u)*28);top:calc(var(--u)*2688);
+  font:500 calc(var(--u)*36)/1 var(--sans);letter-spacing:.08em;color:rgba(255,255,255,.9);
+  text-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.45);pointer-events:none;white-space:nowrap}
 .fv__name{text-shadow:none;position:absolute;left:0;right:0;top:calc(var(--u) * 2268);margin:0;text-align:center;padding-right:calc(var(--u) * 6);
   font-size:calc(var(--u) * 150);line-height:1;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .fv__open{position:absolute;left:0;right:0;top:calc(var(--u) * 183);padding-right:0;font-size:calc(var(--u) * 104.2);line-height:1;font-weight:900;letter-spacing:.01em}
@@ -630,13 +635,14 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
     height:max(var(--avh), calc(var(--wmin) * 2613 / 1600))}
   .fv__stage{height:calc(var(--w) * 2773 / 1600)}
   .fv::before{background-image:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),url("../images/fv-tab-800.webp");background-position:center 55%}
-  /* 縦書き：左上の空（上の屋根の左、下の屋根の軒より上）。写真座標で左42px・上200px（下端は約885px、軒は約920px） */
-  .fv__tate{--tk:.82;left:calc(50% - var(--w) / 2 + var(--p) * 42);transform:none;top:calc(var(--st) + var(--p) * 200)}
-  /* 下の文字：家族の足元（影・にじみ込みで約2160px）より下の芝生。行どうしの間隔はスマホ原画と同じ比率 */
+  /* 縦書き：見本と同じ右上（原画 x=1063 y=250）。タブ写真は原画 y=200..2696 のクロップ → 写真座標 左1181・上56 */
+  .fv__tate{--tk:1;left:calc(50% - var(--w) / 2 + var(--p) * 1181);transform:none;top:max(calc(var(--hdr) + 8px), calc(var(--st) + var(--p) * 56))}
+  /* 下の文字：見本の位置（リード2181）をクロップに写すと約2201。80%指定は日付枠が下端に収まるため */
   .fv__bottom{--u:calc(var(--w) / 1440 * .8)}
-  .fv__lead{top:calc(var(--p) * 2178)}
-  .fv__name{top:calc(var(--p) * 2178 + var(--u) * 87)}
-  .fv__date{top:calc(var(--p) * 2178 + var(--u) * 402);left:calc(50% - var(--u) * 538.5)}
+  .fv__lead{top:calc(var(--p) * 2201)}
+  .fv__name{top:calc(var(--p) * 2201 + var(--u) * 87)}
+  .fv__date{top:calc(var(--p) * 2201 + var(--u) * 402);left:calc(50% - var(--u) * 538.5)}
+  .fv__note{right:calc(var(--p)*28);top:auto;bottom:calc(var(--p)*36);font-size:calc(var(--p)*28)}
 }
 
 @media (min-width:1024px){ .fv{min-height:0} }
