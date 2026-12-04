@@ -775,15 +775,22 @@ body:has(.sticky-bar.is-hidden) .to-top{bottom:calc(16px + env(safe-area-inset-b
   .charms__art{right:-40px}
 }
 
-/* #info でも POINT と同じ仕組み（.charms__art）を使う。4:3の内観イラスト、セクション余白に合わせた位置 */
-.info .charms__head{margin-bottom:0;
-  min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .84, 400px) * 3 / 4 - clamp(44px,10vw,72px) - 4px)}
+/* #info でも POINT と同じ仕組み（.charms__art）を使う。
+   内観は左側にキッチンとお母さんがいるので、POINTの長い左フェードは使わない。
+   不透明度はほぼ100%。マスクは画像左端の狭い範囲だけ。紙の白にぼけた端を活かす。
+   見出し・キャッチ・リードにキッチンとお母さんがかぶらないよう、幅を少し小さく右寄せ。 */
+.info .charms__head{margin-bottom:0;--art-w:min(48%,160px);
+  min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .48, 160px) * 3 / 4 - clamp(44px,10vw,72px) - 4px)}
 .info .charms__art{top:calc(clamp(44px,10vw,72px) * -1);aspect-ratio:4/3}
-.info .charms__art img{object-position:50% 50%}
+.info .charms__art img{object-position:50% 50%;opacity:1;
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
+  -webkit-mask-composite:source-over;
+  mask-image:linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
+  mask-composite:add}
 @media (min-width:600px){
-  /* リード1行が右下の注記と重ならないよう、注記ぶんだけ右を空ける */
-  .info .charms__head .section-lead{padding-right:11em}
+  .info .charms__head{--art-w:min(70%,320px);
+    min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .70, 320px) * 3 / 4 - clamp(44px,10vw,72px) - 4px)}
 }
 @media (min-width:1024px){
-  .info .charms__head{min-height:calc(400px * 3 / 4 - 72px - 4px)}
+  .info .charms__head{min-height:calc(320px * 3 / 4 - 72px - 4px)}
 }
