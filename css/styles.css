@@ -279,7 +279,8 @@ p + p{margin-top:1em}
 .sticky-bar__tel{border:2px solid var(--olive-dark);color:var(--olive-dark)}
 .sticky-bar__reserve{background:var(--cta);color:var(--on-cta);flex-direction:row;gap:6px!important;line-height:1.2}
 .sticky-bar__reserve-txt{display:flex;flex-direction:column;align-items:center;line-height:1.2}
-.sticky-bar__card{width:26px;max-width:26px;height:auto;flex:none;pointer-events:none}
+.sticky-bar__card-pic{display:block;flex:none;height:21px;width:auto;line-height:0}
+.sticky-bar__card{height:21px;width:auto;max-width:none;flex:none;pointer-events:none}
 .sticky-bar__reserve small{font-size:10px;font-weight:700}
 .sticky-bar.is-hidden{transform:translateY(110%)}
 
@@ -479,18 +480,6 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 .info{background:var(--cream)}
 .info__feature{font:600 clamp(17px,4.6vw,22px)/1.6 var(--serif);color:var(--mustard-dark);margin:-4px 0 12px;letter-spacing:.06em}
 .info .cta-row{margin:20px 0 34px}
-/* 見出しブロック右（PC・タブレット）／説明文とボタンの間（スマホ）の水彩LDKイラスト。文字サイズ・余白は変えない */
-.info__art{width:66%;margin:0 auto}
-.info__art picture,.info__art img{display:block;width:100%;height:auto}
-.info__art img{mix-blend-mode:darken}
-@media (min-width:600px){
-  .info__intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);align-items:center;column-gap:12px}
-  .info__copy{grid-column:1;grid-row:1}
-  .info__art{grid-column:2;grid-row:1 / span 2;width:auto;margin:0;justify-self:stretch;align-self:center}
-  .info__intro > .cta-row{grid-column:1;grid-row:2}
-  /* グリッドではリード下余白28pxとボタン上余白20pxが相殺されないため、見た目が従来どおり28pxになるよう上余白のみ相殺 */
-  .info .cta-row{margin-top:0;text-align:center}
-}
 
 .info-band{text-align:center;background:var(--olive-soft);border-radius:6px 6px 0 0;border-bottom:2px solid var(--olive)}
 .info-band span{display:inline-block;padding:9px 0;font:700 13px/1 var(--sans);letter-spacing:.42em;padding-left:.42em;color:var(--olive-dark)}
@@ -508,7 +497,8 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 .perk__badge-wrap{position:relative;width:116px;height:116px}
 .perk__badge{width:116px;height:116px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;
   background:var(--cta);color:var(--on-cta);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--mustard),0 4px 10px rgba(120,80,10,.18)}
-.perk__card{position:absolute;right:-10px;bottom:-6px;width:40px;max-width:40px;height:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(58,55,49,.22))}
+.perk__card-pic{position:absolute;right:-10px;bottom:-6px;height:32px;width:auto;z-index:1;pointer-events:none;line-height:0;filter:drop-shadow(0 1px 2px rgba(58,55,49,.22))}
+.perk__card{display:block;height:32px;width:auto;max-width:none;pointer-events:none}
 .perk__badge small{font:700 10px/1.2 var(--sans);letter-spacing:.06em}
 .perk__badge b{font:700 14px/1.3 var(--serif);margin-top:2px}
 .perk__badge strong{font:700 21px/1.1 var(--serif);letter-spacing:.02em}
@@ -758,11 +748,11 @@ body:has(.sticky-bar.is-hidden) .to-top{bottom:calc(16px + env(safe-area-inset-b
    ========================================================= */
 .charms__head{position:relative;isolation:isolate;
   --art-w:min(84%,400px);
-  /* 絵の高さ（幅÷1.1）− セクション上余白 ぶんを確保。幅 = 見出し幅(100vw−左右余白、最大640px)×84%（最大400px） */
-  min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .84, 400px) / 1.1 - clamp(56px,13vw,96px) - 4px)}
+  margin-bottom:28px}
 .charms__head > :not(.charms__art){position:relative;z-index:1}
-.charms__head{margin-bottom:28px}
-.charms__head .section-lead{margin-bottom:0}
+/* 絵の高さ（幅÷1.1）− セクション上余白 ぶんを確保。幅 = 見出し幅(100vw−左右余白、最大640px)×84%（最大400px） */
+.charms .charms__head{min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .84, 400px) / 1.1 - clamp(56px,13vw,96px) - 4px)}
+.charms .charms__head .section-lead{margin-bottom:0}
 .charms__art{position:absolute;z-index:0;pointer-events:none;
   top:calc(clamp(56px,13vw,96px) * -1);              /* セクション上端から */
   right:calc(var(--gutter) * -1);                     /* セクション右端まで（.inner の余白分はみ出す） */
@@ -778,9 +768,22 @@ body:has(.sticky-bar.is-hidden) .to-top{bottom:calc(16px + env(safe-area-inset-b
   /* スマホ：見出し・リードの文字が絵に重なりやすいので、少し薄く */
   .charms__art img{opacity:.38}
   /* リード文の右端が家族のシルエットに重なるため、白いにじみ（白地では見えない）で可読性を確保 */
-  .charms__head .section-lead{text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px rgba(255,255,255,.9)}
+  .charms .charms__head .section-lead{text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px rgba(255,255,255,.9)}
 }
 @media (min-width:1024px){
-  .charms__head{min-height:calc(400px / 1.1 - 96px - 4px)}
+  .charms .charms__head{min-height:calc(400px / 1.1 - 96px - 4px)}
   .charms__art{right:-40px}
+}
+
+/* #info でも POINT と同じ仕組み（.charms__art）を使う。4:3の内観イラスト、セクション余白に合わせた位置 */
+.info .charms__head{margin-bottom:0;
+  min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .84, 400px) * 3 / 4 - clamp(44px,10vw,72px) - 4px)}
+.info .charms__art{top:calc(clamp(44px,10vw,72px) * -1);aspect-ratio:4/3}
+.info .charms__art img{object-position:50% 50%}
+@media (min-width:600px){
+  /* リード1行が右下の注記と重ならないよう、注記ぶんだけ右を空ける */
+  .info .charms__head .section-lead{padding-right:11em}
+}
+@media (min-width:1024px){
+  .info .charms__head{min-height:calc(400px * 3 / 4 - 72px - 4px)}
 }

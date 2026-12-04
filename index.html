@@ -16,7 +16,7 @@
 <link rel="preload" as="image" type="image/webp"
       imagesrcset="images/fv-bg-720.webp?v=2 720w, images/fv-bg-1440.webp?v=2 1440w"
       imagesizes="(min-width: 1024px) 48vh, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=8">
 <link rel="stylesheet" href="css/motion.css">
 <!-- モーション用：JSが動く環境でだけ .js を付ける（JS無効なら全て表示）。5秒たってもモーションJSが起動しなければ全表示に戻す -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("motion-ready"))c.add("motion-off")},5000)</script>
@@ -114,21 +114,21 @@
 <!-- ============ 03 見学情報（開催日時・場所・アクセスの簡易情報） ============ -->
 <section class="info" id="info" aria-labelledby="info-title">
   <div class="inner">
-    <div class="info__intro">
-      <div class="info__copy">
-        <p class="eyebrow">MODEL HOUSE OPEN</p>
-        <!-- 仮コピー（見出し・特徴の一行・リード） -->
-        <h2 class="h-serif" id="info-title">みまもりの家<br>モデルハウスOPEN</h2>
-        <p class="info__feature">「キッチンから、ぜんぶ見える家」</p>
-        <p class="section-lead">新潟市中央区美沢台に、つむぐホームのモデルハウス「みまもりの家」がOPEN</p>
-      </div>
-      <div class="info__art">
+    <div class="info__head charms__head">
+      <!-- 装飾：水彩のLDKイラスト（POINTと同じく右端から左へフェード。読み上げ対象外） -->
+      <div class="charms__art" aria-hidden="true">
         <picture>
-          <source type="image/webp" srcset="images/info-living-720.webp 720w, images/info-living-1440.webp 1440w" sizes="(min-width: 1024px) 256px, (min-width: 600px) 40vw, 66vw">
-          <img src="images/info-living-720.jpg" srcset="images/info-living-720.jpg 720w, images/info-living-1440.jpg 1440w" sizes="(min-width: 1024px) 256px, (min-width: 600px) 40vw, 66vw"
-               width="720" height="540" loading="lazy" decoding="async" alt="キッチンからリビングで遊ぶ子どもを見守る、水彩のLDKイメージ">
+          <source type="image/webp" srcset="images/info-living-720.webp 720w, images/info-living-1440.webp 1440w" sizes="(min-width: 1024px) 400px, 84vw">
+          <img src="images/info-living-720.jpg" srcset="images/info-living-720.jpg 720w, images/info-living-1440.jpg 1440w" sizes="(min-width: 1024px) 400px, 84vw"
+               width="720" height="540" loading="lazy" decoding="async" alt="">
         </picture>
+        <small class="charms__art-note">※内観イラストはイメージ</small>
       </div>
+      <p class="eyebrow">MODEL HOUSE OPEN</p>
+      <!-- 仮コピー（見出し・特徴の一行・リード） -->
+      <h2 class="h-serif" id="info-title">みまもりの家<br>モデルハウスOPEN</h2>
+      <p class="info__feature">「キッチンから、ぜんぶ見える家」</p>
+      <p class="section-lead">新潟市中央区美沢台に、つむぐホームのモデルハウス「みまもりの家」がOPEN</p>
       <p class="cta-row"><a class="btn btn--primary" href="#reserve" data-main-cta>見学を予約する</a></p>
     </div>
 
@@ -146,7 +146,10 @@
       </tbody>
     </table>
     <div class="perk" role="group" aria-label="ご予約来場特典">
-      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><img class="perk__card" src="assets/card-ribbon.svg?v=6" width="40" height="32" alt="" aria-hidden="true"></div>
+      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><picture class="perk__card-pic">
+        <source type="image/webp" srcset="assets/card-ribbon.webp, assets/card-ribbon-2x.webp 2x">
+        <img class="perk__card" src="assets/card-ribbon.png" srcset="assets/card-ribbon.png, assets/card-ribbon-2x.png 2x" width="240" height="164" alt="" aria-hidden="true">
+      </picture></div>
       <div class="perk__body">
         <!-- 仮コピー -->
         <p class="perk__title">ご予約のうえご来場で、<span class="nb"><span class="accent">QUOカード500円分</span>を</span><span class="nb">プレゼント</span></p>
@@ -452,7 +455,10 @@
             <li><strong>駐車場2台</strong><span>バリアフリー優先駐車場あり。満車の際は係員の誘導に従ってください。</span></li>
     </ul>
     <div class="perk" role="group" aria-label="ご予約来場特典">
-      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><img class="perk__card" src="assets/card-ribbon.svg?v=6" width="40" height="32" alt="" aria-hidden="true"></div>
+      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><picture class="perk__card-pic">
+        <source type="image/webp" srcset="assets/card-ribbon.webp, assets/card-ribbon-2x.webp 2x">
+        <img class="perk__card" src="assets/card-ribbon.png" srcset="assets/card-ribbon.png, assets/card-ribbon-2x.png 2x" width="240" height="164" alt="" aria-hidden="true">
+      </picture></div>
       <div class="perk__body">
         <!-- 仮コピー -->
         <p class="perk__title">ご予約のうえご来場で、<span class="nb"><span class="accent">QUOカード500円分</span>を</span><span class="nb">プレゼント</span></p>
@@ -512,7 +518,10 @@
     <p class="eyebrow">RESERVATION</p>
     <h2 class="h-serif" id="reserve-title">見学のご予約</h2>
     <div class="perk" role="group" aria-label="ご予約来場特典">
-      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><img class="perk__card" src="assets/card-ribbon.svg?v=6" width="40" height="32" alt="" aria-hidden="true"></div>
+      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><picture class="perk__card-pic">
+        <source type="image/webp" srcset="assets/card-ribbon.webp, assets/card-ribbon-2x.webp 2x">
+        <img class="perk__card" src="assets/card-ribbon.png" srcset="assets/card-ribbon.png, assets/card-ribbon-2x.png 2x" width="240" height="164" alt="" aria-hidden="true">
+      </picture></div>
       <div class="perk__body">
         <!-- 仮コピー -->
         <p class="perk__title">ご予約のうえご来場で、<span class="nb"><span class="accent">QUOカード500円分</span>を</span><span class="nb">プレゼント</span></p>
@@ -642,7 +651,10 @@
 <!-- スマホ用 固定予約バー（フォーム表示中は非表示） -->
 <nav class="sticky-bar" aria-label="予約">
   <a class="sticky-bar__tel" href="tel:0252113233"><span aria-hidden="true">☎</span> 電話</a>
-  <a class="sticky-bar__reserve" href="#reserve"><img class="sticky-bar__card" src="assets/card-ribbon.svg?v=6" width="26" height="21" alt="" aria-hidden="true"><span class="sticky-bar__reserve-txt">見学予約<small>QUOカード特典</small></span></a>
+  <a class="sticky-bar__reserve" href="#reserve"><picture class="sticky-bar__card-pic">
+    <source type="image/webp" srcset="assets/card-ribbon.webp, assets/card-ribbon-2x.webp 2x">
+    <img class="sticky-bar__card" src="assets/card-ribbon.png" srcset="assets/card-ribbon.png, assets/card-ribbon-2x.png 2x" width="240" height="164" alt="" aria-hidden="true">
+  </picture><span class="sticky-bar__reserve-txt">見学予約<small>QUOカード特典</small></span></a>
 </nav>
 
 <!-- PC幅（≥1024px）のみ：右下の円形「見学予約はこちら」ボタン。スマホは上の固定バーを使用。フォーム表示中は非表示 -->
