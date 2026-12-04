@@ -775,22 +775,23 @@ body:has(.sticky-bar.is-hidden) .to-top{bottom:calc(16px + env(safe-area-inset-b
   .charms__art{right:-40px}
 }
 
-/* #info でも POINT と同じ仕組み（.charms__art）を使う。
-   内観は左側にキッチンとお母さんがいるので、POINTの長い左フェードは使わない。
-   不透明度はほぼ100%。マスクは画像左端の狭い範囲だけ。紙の白にぼけた端を活かす。
-   見出し・キャッチ・リードにキッチンとお母さんがかぶらないよう、幅を少し小さく右寄せ。 */
-.info .charms__head{margin-bottom:0;--art-w:min(48%,160px);
-  min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .48, 160px) * 3 / 4 - clamp(44px,10vw,72px) - 4px)}
-.info .charms__art{top:calc(clamp(44px,10vw,72px) * -1);aspect-ratio:4/3}
-.info .charms__art img{object-position:50% 50%;opacity:1;
-  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
-  -webkit-mask-composite:source-over;
-  mask-image:linear-gradient(to right, transparent 0%, #000 8%, #000 100%);
-  mask-composite:add}
-@media (min-width:600px){
-  .info .charms__head{--art-w:min(70%,320px);
-    min-height:calc(min(min(100vw - var(--gutter) * 2, 640px) * .70, 320px) * 3 / 4 - clamp(44px,10vw,72px) - 4px)}
-}
+/* #info の内観イラスト：POINT（.charms__art）と同じ仕組み。
+   右端・セクション上端まで大きく敷き、不透明度は POINT と同じ（.55 / 1023px以下は .38）。
+   左フェードは POINT より短く、キッチンとお母さんの手前で終える。
+   下端は「見学を予約する」ボタンの手前で自然にフェード（ボタン・INFORMATION には重ねない）。
+   上端はフェードせず断面の上まで入れる。object-position はお母さんと子どもが残る範囲。 */
+.info .charms__head{margin-bottom:0;--art-w:min(84%,400px)}
+.info .charms__art{
+  top:calc(clamp(44px,10vw,72px) * -1);
+  /* .info__head は cta-row の下余白が相殺され、下端＝ボタン下端。ボタン高さ56px＋すきま。ボタン位置は変えない */
+  bottom:calc(56px + 10px);
+  aspect-ratio:auto;height:auto}
+.info .charms__art-note{bottom:6px}
+.info .charms__art img{object-fit:cover;object-position:8% 50%;
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 12%, #000 100%),linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right, transparent 0%, #000 12%, #000 100%),linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  mask-composite:intersect}
 @media (min-width:1024px){
-  .info .charms__head{min-height:calc(320px * 3 / 4 - 72px - 4px)}
+  .info .charms__art{right:-40px}
 }

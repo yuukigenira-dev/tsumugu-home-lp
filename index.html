@@ -16,7 +16,7 @@
 <link rel="preload" as="image" type="image/webp"
       imagesrcset="images/fv-bg-720.webp?v=2 720w, images/fv-bg-1440.webp?v=2 1440w"
       imagesizes="(min-width: 1024px) 48vh, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=10">
 <link rel="stylesheet" href="css/motion.css">
 <!-- モーション用：JSが動く環境でだけ .js を付ける（JS無効なら全て表示）。5秒たってもモーションJSが起動しなければ全表示に戻す -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("motion-ready"))c.add("motion-off")},5000)</script>
@@ -115,11 +115,11 @@
 <section class="info" id="info" aria-labelledby="info-title">
   <div class="inner">
     <div class="info__head charms__head">
-      <!-- 装飾：水彩のLDKイラスト（POINTと同じく右端から左へフェード。読み上げ対象外） -->
+      <!-- 装飾：水彩のLDKイラスト（POINTと同じく右端・上端まで敷き、左と下へフェード。読み上げ対象外） -->
       <div class="charms__art" aria-hidden="true">
         <picture>
-          <source type="image/webp" srcset="images/info-living-720.webp 720w, images/info-living-1440.webp 1440w" sizes="(min-width: 1024px) 400px, 84vw">
-          <img src="images/info-living-720.jpg" srcset="images/info-living-720.jpg 720w, images/info-living-1440.jpg 1440w" sizes="(min-width: 1024px) 400px, 84vw"
+          <source type="image/webp" srcset="images/info-living-720.webp?v=10 720w, images/info-living-1440.webp?v=10 1440w" sizes="(min-width: 1024px) 400px, 84vw">
+          <img src="images/info-living-720.jpg?v=10" srcset="images/info-living-720.jpg?v=10 720w, images/info-living-1440.jpg?v=10 1440w" sizes="(min-width: 1024px) 400px, 84vw"
                width="720" height="540" loading="lazy" decoding="async" alt="">
         </picture>
         <small class="charms__art-note">※内観イラストはイメージ</small>
