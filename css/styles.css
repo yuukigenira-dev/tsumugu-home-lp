@@ -479,6 +479,19 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 .info{background:var(--cream)}
 .info__feature{font:600 clamp(17px,4.6vw,22px)/1.6 var(--serif);color:var(--mustard-dark);margin:-4px 0 12px;letter-spacing:.06em}
 .info .cta-row{margin:20px 0 34px}
+/* 見出しブロック右（PC・タブレット）／説明文とボタンの間（スマホ）の水彩LDKイラスト。文字サイズ・余白は変えない */
+.info__art{width:66%;margin:0 auto}
+.info__art picture,.info__art img{display:block;width:100%;height:auto}
+.info__art img{mix-blend-mode:darken}
+@media (min-width:600px){
+  .info__intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);align-items:center;column-gap:12px}
+  .info__copy{grid-column:1;grid-row:1}
+  .info__art{grid-column:2;grid-row:1 / span 2;width:auto;margin:0;justify-self:stretch;align-self:center}
+  .info__intro > .cta-row{grid-column:1;grid-row:2}
+  /* グリッドではリード下余白28pxとボタン上余白20pxが相殺されないため、見た目が従来どおり28pxになるよう上余白のみ相殺 */
+  .info .cta-row{margin-top:0;text-align:center}
+}
+
 .info-band{text-align:center;background:var(--olive-soft);border-radius:6px 6px 0 0;border-bottom:2px solid var(--olive)}
 .info-band span{display:inline-block;padding:9px 0;font:700 13px/1 var(--sans);letter-spacing:.42em;padding-left:.42em;color:var(--olive-dark)}
 .info-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-top:0}
