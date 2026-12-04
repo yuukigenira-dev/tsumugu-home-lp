@@ -16,7 +16,7 @@
 <link rel="preload" as="image" type="image/webp"
       imagesrcset="images/fv-bg-720.webp?v=2 720w, images/fv-bg-1440.webp?v=2 1440w"
       imagesizes="(min-width: 1024px) 48vh, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=6">
 <link rel="stylesheet" href="css/motion.css">
 <!-- モーション用：JSが動く環境でだけ .js を付ける（JS無効なら全て表示）。5秒たってもモーションJSが起動しなければ全表示に戻す -->
 <script>document.documentElement.classList.add("js");setTimeout(function(){var c=document.documentElement.classList;if(!c.contains("motion-ready"))c.add("motion-off")},5000)</script>
@@ -135,7 +135,7 @@
       </tbody>
     </table>
     <div class="perk" role="group" aria-label="ご予約来場特典">
-      <div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div>
+      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><img class="perk__card" src="assets/card-ribbon.svg?v=6" width="40" height="32" alt="" aria-hidden="true"></div>
       <div class="perk__body">
         <!-- 仮コピー -->
         <p class="perk__title">ご予約のうえご来場で、<span class="nb"><span class="accent">QUOカード500円分</span>を</span><span class="nb">プレゼント</span></p>
@@ -441,7 +441,7 @@
             <li><strong>駐車場2台</strong><span>バリアフリー優先駐車場あり。満車の際は係員の誘導に従ってください。</span></li>
     </ul>
     <div class="perk" role="group" aria-label="ご予約来場特典">
-      <div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div>
+      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><img class="perk__card" src="assets/card-ribbon.svg?v=6" width="40" height="32" alt="" aria-hidden="true"></div>
       <div class="perk__body">
         <!-- 仮コピー -->
         <p class="perk__title">ご予約のうえご来場で、<span class="nb"><span class="accent">QUOカード500円分</span>を</span><span class="nb">プレゼント</span></p>
@@ -501,7 +501,7 @@
     <p class="eyebrow">RESERVATION</p>
     <h2 class="h-serif" id="reserve-title">見学のご予約</h2>
     <div class="perk" role="group" aria-label="ご予約来場特典">
-      <div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div>
+      <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><img class="perk__card" src="assets/card-ribbon.svg?v=6" width="40" height="32" alt="" aria-hidden="true"></div>
       <div class="perk__body">
         <!-- 仮コピー -->
         <p class="perk__title">ご予約のうえご来場で、<span class="nb"><span class="accent">QUOカード500円分</span>を</span><span class="nb">プレゼント</span></p>
@@ -631,7 +631,7 @@
 <!-- スマホ用 固定予約バー（フォーム表示中は非表示） -->
 <nav class="sticky-bar" aria-label="予約">
   <a class="sticky-bar__tel" href="tel:0252113233"><span aria-hidden="true">☎</span> 電話</a>
-  <a class="sticky-bar__reserve" href="#reserve">見学予約<small>QUOカード特典</small></a>
+  <a class="sticky-bar__reserve" href="#reserve"><img class="sticky-bar__card" src="assets/card-ribbon.svg?v=6" width="26" height="21" alt="" aria-hidden="true"><span class="sticky-bar__reserve-txt">見学予約<small>QUOカード特典</small></span></a>
 </nav>
 
 <!-- PC幅（≥1024px）のみ：右下の円形「見学予約はこちら」ボタン。スマホは上の固定バーを使用。フォーム表示中は非表示 -->
