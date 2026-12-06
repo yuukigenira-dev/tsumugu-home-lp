@@ -586,7 +586,9 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 /* タイトル：原画の実測色 #FFDA8A（ほぼ一色）を基準に、ごく控えめなグラデ。文字影は filter:drop-shadow（background-clip:text では text-shadow が使えないため） */
 .fv__name-g{display:inline-block;color:#FFDA8A;
   background:linear-gradient(180deg,#FFDF95 0%,#FFDA8A 50%,#FDD582 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(calc(var(--u)*4) calc(var(--u)*6) calc(var(--u)*6) rgba(0,0,0,.5))}
+  /* 原画の焼き込み文字と同じ：外側を囲む薄くやわらかい暗い影（方向のあるドロップシャドウではない） */
+  filter:drop-shadow(0 0 calc(var(--u)*5) rgba(28,20,12,.75))
+         drop-shadow(0 0 calc(var(--u)*11) rgba(28,20,12,.4))}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.fv__name-g{-webkit-text-fill-color:currentColor}}
 .fv__bottom{position:absolute;inset:0;z-index:2;pointer-events:none}
 /* 生成画像の小さな注記。日付枠の直下、枠の右端揃え */
@@ -597,6 +599,10 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 .fv__name{text-shadow:none;position:absolute;left:0;right:0;top:calc(var(--u) * 2268);margin:0;text-align:center;padding-right:calc(var(--u) * 6);
   font-size:calc(var(--u) * 150);line-height:1;font-weight:900;letter-spacing:.02em;white-space:nowrap}
 .fv__open{position:absolute;left:0;right:0;top:calc(var(--u) * 183);padding-right:0;font-size:calc(var(--u) * 104.2);line-height:1;font-weight:900;letter-spacing:.01em}
+/* リードと「モデルハウスOPEN」も同じ外側の薄い影。.fv__name{text-shadow:none} の継承で OPEN に影が無かったのを補う */
+.fv__lead,.fv__open{text-shadow:0 0 calc(var(--u)*5) rgba(28,20,12,.75),
+  0 0 calc(var(--u)*10) rgba(28,20,12,.45),
+  0 0 calc(var(--u)*16) rgba(28,20,12,.22)}
 .fv__date{position:absolute;left:calc(var(--u) * 182);width:calc(var(--u) * 1077);top:calc(var(--u) * 2583);height:calc(var(--u) * 245);
   border:max(1px, calc(var(--u) * 2.5)) solid rgba(255,255,255,.85);border-radius:calc(var(--u) * 16);
   background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:none;text-align:center}
