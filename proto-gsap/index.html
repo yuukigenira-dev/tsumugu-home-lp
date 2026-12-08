@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>みまもりの家｜内観イメージ（営業用）</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/proto.css?v=1">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <p class="brand">
+      <img src="../images/logo-mark-green.png" width="36" height="36" alt="">
+      <span>みまもりの家</span>
+    </p>
+    <button type="button" class="btn-index" id="btn-index" aria-controls="index" aria-expanded="true">間取り</button>
+    <p class="counter" id="counter" aria-live="polite">間取り</p>
+    <button type="button" class="btn-fs" id="btn-fs" hidden>全画面</button>
+  </header>
+
+  <main class="stage" id="stage" aria-live="polite">
+    <!-- panels inserted by JS from PANELS, plus end card in markup -->
+  </main>
+
+  <div class="hud" id="hud" hidden>
+    <div class="caption" id="caption">
+      <p class="caption__floor" id="cap-floor"></p>
+      <h1 class="caption__name" id="cap-name"></h1>
+      <p class="caption__point" id="cap-point"></p>
+      <p class="caption__note" id="cap-note" hidden></p>
+    </div>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+  </div>
+
+  <div class="pager" id="pager">
+    <button type="button" class="pager__btn" id="btn-prev" aria-label="前の内観">‹</button>
+    <button type="button" class="pager__btn" id="btn-next" aria-label="次の内観">›</button>
+  </div>
+
+  <section class="index" id="index" aria-label="間取りから部屋を選ぶ">
+    <div class="index__head">
+      <p class="eyebrow">PHOTO</p>
+      <h2 class="index__title">写真で見る見どころ</h2>
+      <div class="floors" role="tablist" aria-label="階">
+        <button type="button" role="tab" id="tab-1f" aria-selected="true" data-floor="1f">1F</button>
+        <button type="button" role="tab" id="tab-2f" aria-selected="false" data-floor="2f">2F</button>
+      </div>
+    </div>
+    <div class="index__body">
+      <div class="index__plan" id="index-plan"></div>
+      <div class="index__lists">
+        <div class="room-group" data-floor-group="1f">
+          <h3>1F</h3>
+          <ul id="list-1f"></ul>
+        </div>
+        <div class="room-group" data-floor-group="2f">
+          <h3>2F</h3>
+          <ul id="list-2f"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="index__note">※間取りは概略図・イメージ模型です。詳細は現地でご覧ください。</p>
+  </section>
+</div>
+
+<template id="tpl-1f"><svg class="plan-svg" style="--k:1" xmlns="http://www.w3.org/2000/svg" viewBox="76 84 368 356" width="100%" height="100%" role="img" aria-label="1Fの間取り図（部屋を選ぶと詳細を表示）">
+        
+        <g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="carport" aria-label="1F 耐雪カーポート 2台の詳細を見る">
+          <polygon class="room room--ext" points="252,92 385,92 385,128 252,128"></polygon>
+          <text class="lbl lbl-s" x="319" y="114" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">カーポート (2台)</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="bath" aria-label="1F 浴室の詳細を見る">
+          <polygon class="room room--wet" points="83,139 138,139 138,195 83,195"></polygon>
+          <text class="lbl" x="109" y="157" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">浴室</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="wash" aria-label="1F 洗面 3帖の詳細を見る">
+          <polygon class="room room--wet" points="138,139 207,139 207,195 138,195"></polygon>
+          <text class="lbl" x="170" y="158" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">洗面</text><text class="lbl lbl-s" x="170" y="173" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">脱衣 3帖</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="hall" aria-label="1F 玄関ホール・廊下の詳細を見る">
+          <polygon class="room" points="207,139 277,139 277,166 331,166 331,195 207,195"></polygon>
+          <text class="lbl lbl-s" x="220" y="167" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">廊下</text><text class="lbl lbl-s" x="299" y="180" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">ホール</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="entrance" aria-label="1F 玄関の詳細を見る">
+          <polygon class="room" points="277,139 331,139 331,166 277,166"></polygon>
+          <text class="lbl" x="304" y="152" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">玄関</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="sc" aria-label="1F SC（靴収納）の詳細を見る">
+          <polygon class="room" points="331,139 386,139 386,173 331,173"></polygon>
+          <text class="lbl lbl-s" x="358" y="154" text-anchor="middle" dominant-baseline="central" style="font-size:7.2px">SC (靴収納)</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="toilet1" aria-label="1F トイレの詳細を見る">
+          <polygon class="room room--wet" points="331,173 386,173 386,206 331,206"></polygon>
+          <text class="lbl lbl-s" x="356" y="190" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">トイレ</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="master" aria-label="1F 主寝室 8帖の詳細を見る">
+          <polygon class="room room--bed" points="83,195 193,195 193,305 83,305"></polygon>
+          <text class="lbl" x="136" y="239" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">主寝室</text><text class="lbl lbl-s" x="136" y="252" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">8帖</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="wic" aria-label="1F WICの詳細を見る">
+          <polygon class="room room--bed" points="193,195 234,195 234,250 193,250"></polygon>
+          <text class="lbl lbl-s" x="214" y="222" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">WIC</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="ldk" aria-label="1F LDK 18帖の詳細を見る">
+          <polygon class="room" points="234,195 331,195 331,206 386,206 386,381 207,381 207,305 193,305 193,250 234,250"></polygon>
+          <text class="lbl" x="258" y="292" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">LDK 18帖</text><text class="lbl lbl-s" x="260" y="305" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">床暖房＋天然木</text><text class="lbl lbl-s" x="289" y="210" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">来客</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="kitchen" aria-label="1F ペニンシュラキッチンの詳細を見る">
+          <polygon class="room room--kitchen" points="336,236 357,236 357,319 336,319"></polygon>
+          <text class="lbl lbl-s" x="350" y="330" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">キッチン</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="washitsu" aria-label="1F 和室 6帖の詳細を見る">
+          <polygon class="room room--tatami" points="110,305 207,305 207,381 110,381"></polygon>
+          <text class="lbl" x="165" y="325" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">和室 6帖</text><text class="lbl lbl-s" x="143" y="362" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">客間</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="deck" aria-label="1F ウッドデッキ BBQの詳細を見る">
+          <polygon class="room room--ext" points="221,384 371,384 371,415 221,415"></polygon>
+          <text class="lbl lbl-s" x="296" y="400" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">ウッドデッキ (BBQ)</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="garden" aria-label="1F 庭の詳細を見る">
+          <polygon class="room room--garden" points="221,417 371,417 371,437 221,437"></polygon>
+          <text class="lbl lbl-s" x="296" y="429" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">庭</text>
+        </g><line class="fixture fixture--stair" x1="238" y1="147" x2="272" y2="147"></line><line class="fixture fixture--stair" x1="238" y1="156" x2="272" y2="156"></line><line class="fixture fixture--stair" x1="238" y1="165" x2="272" y2="165"></line><line class="fixture fixture--stair" x1="238" y1="174" x2="272" y2="174"></line><line class="fixture fixture--stair" x1="238" y1="183" x2="272" y2="183"></line><line class="dashln" x1="277" y1="166" x2="331" y2="166"></line><rect class="fixture" x="333" y="208" width="52" height="20" rx="0" style="fill:#fff"></rect><text class="lbl lbl-s" x="359" y="219" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">背面収納</text><rect class="fixture fixture--thin" x="234" y="250" width="49" height="27" rx="5"></rect><rect class="fixture fixture--bold" x="336" y="236" width="21" height="83" rx="4"></rect><circle class="fixture fixture--thin" cx="346.5" cy="257" r="5.5"></circle><circle class="fixture fixture--thin" cx="346.5" cy="285" r="2.4"></circle><circle class="fixture fixture--thin" cx="346.5" cy="292" r="2.4"></circle><circle class="fixture fixture--thin" cx="346.5" cy="299.5" r="2.4"></circle><circle class="fixture fixture--thin" cx="346.5" cy="310" r="5.5"></circle><path class="fixture fixture--thin" d="M341 310H352M346.5 304.5V315.5"></path><polyline class="fixture fixture--thin" points="127,306 127,341"></polyline><polyline class="fixture fixture--thin" points="112,341 200,341"></polyline><polyline class="fixture fixture--thin" points="175,341 175,380"></polyline><circle class="sym" cx="126" cy="150" r="4"></circle><path class="sym" d="M122 150H130M126 146V154"></path><circle class="sym" cx="378" cy="196" r="4"></circle><path class="sym" d="M374 196H382M378 192V200"></path><circle class="sym" cx="99" cy="284" r="4.2"></circle><path class="sym" d="M96.06 286.94L101.94 281.06"></path><circle class="sym" cx="195" cy="314" r="4.2"></circle><path class="sym" d="M192.06 316.94L197.94 311.06"></path><circle class="sym" cx="234" cy="365" r="4.2"></circle><path class="sym" d="M231.06 367.94L236.94 362.06"></path><rect class="outer" x="393" y="142" width="38" height="37" rx="2"></rect><text class="lbl lbl-s" x="412" y="174" text-anchor="middle" dominant-baseline="central" style="font-size:7.2px">エコキュート</text><text class="lbl lbl-s" x="96" y="339" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">押</text><text class="lbl lbl-s" x="96" y="352" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">入</text><text class="lbl lbl-s" x="228" y="341" text-anchor="middle" dominant-baseline="central" style="font-size:8.5px">見守り視線</text><text class="lbl" x="425" y="99" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">N</text><line class="wl wl--ext" x1="81.3" y1="139" x2="100" y2="139"></line><line class="wl wl--ext" x1="121" y1="139" x2="158" y2="139"></line><line class="wl wl--ext" x1="181" y1="139" x2="292" y2="139"></line><line class="wl wl--ext" x1="314" y1="139" x2="350" y2="139"></line><line class="wl wl--ext" x1="369" y1="139" x2="387.7" y2="139"></line><line class="wl wl--ext" x1="81.3" y1="381" x2="121" y2="381"></line><line class="wl wl--ext" x1="170" y1="381" x2="231" y2="381"></line><line class="wl wl--ext" x1="280" y1="381" x2="309" y2="381"></line><line class="wl wl--ext" x1="358" y1="381" x2="387.7" y2="381"></line><line class="wl wl--ext" x1="83" y1="137.3" x2="83" y2="220"></line><line class="wl wl--ext" x1="83" y1="257" x2="83" y2="382.7"></line><line class="wl wl--ext" x1="386" y1="137.3" x2="386" y2="178"></line><line class="wl wl--ext" x1="386" y1="194" x2="386" y2="245"></line><line class="wl wl--ext" x1="386" y1="269" x2="386" y2="321"></line><line class="wl wl--ext" x1="386" y1="345" x2="386" y2="382.7"></line><line class="wl" x1="81.6" y1="195" x2="297" y2="195"></line><line class="wl" x1="327" y1="195" x2="332.4" y2="195"></line><line class="wl" x1="138" y1="137.6" x2="138" y2="158"></line><line class="wl" x1="138" y1="180" x2="138" y2="196.4"></line><line class="wl" x1="207" y1="137.6" x2="207" y2="151"></line><line class="wl" x1="207" y1="173" x2="207" y2="196.4"></line><line class="wl" x1="234" y1="137.6" x2="234" y2="165.4"></line><line class="wl" x1="276" y1="137.6" x2="276" y2="165.4"></line><line class="wl" x1="276" y1="185.6" x2="276" y2="196.4"></line><line class="wl" x1="331" y1="137.6" x2="331" y2="144"></line><line class="wl" x1="331" y1="165" x2="331" y2="174"></line><line class="wl" x1="331" y1="196" x2="331" y2="207.4"></line><line class="wl" x1="329.6" y1="173" x2="387.4" y2="173"></line><line class="wl" x1="329.6" y1="206" x2="387.4" y2="206"></line><line class="wl" x1="193" y1="193.6" x2="193" y2="208"></line><line class="wl" x1="193" y1="229" x2="193" y2="258"></line><line class="wl" x1="193" y1="280" x2="193" y2="306.4"></line><line class="wl" x1="191.6" y1="250" x2="235.4" y2="250"></line><line class="wl" x1="234" y1="193.6" x2="234" y2="251.4"></line><line class="wl" x1="81.6" y1="305" x2="208.4" y2="305"></line><line class="wl" x1="110" y1="303.6" x2="110" y2="321"></line><line class="wl" x1="110" y1="363" x2="110" y2="382.4"></line><line class="wl" x1="207" y1="303.6" x2="207" y2="318"></line><line class="wl" x1="207" y1="367" x2="207" y2="382.4"></line><rect class="win" x="100" y="136.6" width="21" height="4.8"></rect><line class="win-c" x1="100" y1="139" x2="121" y2="139"></line><rect class="win" x="158" y="136.6" width="23" height="4.8"></rect><line class="win-c" x1="158" y1="139" x2="181" y2="139"></line><rect class="win" x="350" y="136.6" width="19" height="4.8"></rect><line class="win-c" x1="350" y1="139" x2="369" y2="139"></line><rect class="win" x="80.6" y="220" width="4.8" height="37"></rect><line class="win-c" x1="83" y1="220" x2="83" y2="257"></line><rect class="win" x="121" y="378.6" width="49" height="4.8"></rect><line class="win-c" x1="121" y1="381" x2="170" y2="381"></line><rect class="win" x="231" y="378.6" width="49" height="4.8"></rect><line class="win-c" x1="231" y1="381" x2="280" y2="381"></line><rect class="win" x="309" y="378.6" width="49" height="4.8"></rect><line class="win-c" x1="309" y1="381" x2="358" y2="381"></line><rect class="win" x="383.6" y="178" width="4.8" height="16"></rect><line class="win-c" x1="386" y1="178" x2="386" y2="194"></line><rect class="win" x="383.6" y="245" width="4.8" height="24"></rect><line class="win-c" x1="386" y1="245" x2="386" y2="269"></line><rect class="win" x="383.6" y="321" width="4.8" height="24"></rect><line class="win-c" x1="386" y1="321" x2="386" y2="345"></line><line class="leaf" x1="292" y1="139" x2="292" y2="161"></line><path class="arc" d="M292 161A22 22 0 0 0 314 139"></path><line class="leaf" x1="207" y1="151" x2="185" y2="151"></line><path class="arc" d="M185 151A22 22 0 0 0 207 173"></path><line class="leaf" x1="331" y1="196" x2="353" y2="196"></line><path class="arc" d="M353 196A22 22 0 0 0 331 174"></path><line class="leaf" x1="297" y1="195" x2="297" y2="225"></line><path class="arc" d="M297 225A30 30 0 0 0 327 195"></path><line class="leaf" x1="193" y1="258" x2="171" y2="258"></line><path class="arc" d="M171 258A22 22 0 0 0 193 280"></path><rect class="slide" x="135.4" y="158" width="2.2" height="12.76"></rect><rect class="slide" x="138.4" y="167.24" width="2.2" height="12.76"></rect><rect class="slide" x="190.4" y="208" width="2.2" height="12.18"></rect><rect class="slide" x="193.4" y="216.82" width="2.2" height="12.18"></rect><rect class="slide" x="107.4" y="321" width="2.2" height="24.36"></rect><rect class="slide" x="110.4" y="338.64" width="2.2" height="24.36"></rect><rect class="slide" x="204.4" y="318" width="2.2" height="28.419999999999998"></rect><rect class="slide" x="207.4" y="338.58" width="2.2" height="28.419999999999998"></rect>
+      </svg></template>
+<template id="tpl-2f"><svg class="plan-svg" style="--k:0.72" xmlns="http://www.w3.org/2000/svg" viewBox="652 148 236 244" width="100%" height="100%" role="img" aria-label="2Fの間取り図（部屋を選ぶと詳細を表示）">
+        
+        <g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="free" aria-label="2F フリースペースの詳細を見る">
+          <polygon class="room" points="660,161 756,161 756,216 797,216 797,202 838,202 838,243 660,243"></polygon>
+          <text class="lbl" x="714" y="186" text-anchor="middle" dominant-baseline="central" style="font-size:7.56px">フリースペース</text><text class="lbl lbl-s" x="711" y="200" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">家事・学習</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="toilet2" aria-label="2F トイレの詳細を見る">
+          <polygon class="room room--wet" points="797,161 838,161 838,201 797,201"></polygon>
+          <text class="lbl lbl-s" x="818" y="180" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">トイレ</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="storage" aria-label="2F 納戸 2.5帖の詳細を見る">
+          <polygon class="room" points="838,161 880,161 880,243 838,243"></polygon>
+          <text class="lbl" x="860" y="185" text-anchor="middle" dominant-baseline="central" style="font-size:7.56px">納戸</text><text class="lbl lbl-s" x="860" y="200" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">2.5帖</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="kids" aria-label="2F 子供部屋 12帖の詳細を見る">
+          <polygon class="room" points="660,243 880,243 880,354 660,354"></polygon>
+          <text class="lbl" x="771" y="293" text-anchor="middle" dominant-baseline="central" style="font-size:7.56px">子供部屋 12帖</text><text class="lbl lbl-s" x="772" y="306" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">将来 6帖×2 に分割</text><text class="lbl lbl-s" x="772" y="316" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">(将来間仕切り)</text>
+        </g><g class="room-g" role="button" tabindex="0" aria-pressed="false" data-room="balcony" aria-label="2F バルコニー 物干しの詳細を見る">
+          <polygon class="room room--ext" points="673,358 873,358 873,382 673,382"></polygon>
+          <text class="lbl lbl-s" x="773" y="371" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">バルコニー (物干し)</text>
+        </g><line class="fixture fixture--stair" x1="757" y1="169" x2="794" y2="169"></line><line class="fixture fixture--stair" x1="757" y1="178" x2="794" y2="178"></line><line class="fixture fixture--stair" x1="757" y1="187" x2="794" y2="187"></line><line class="fixture fixture--stair" x1="757" y1="195.5" x2="794" y2="195.5"></line><rect class="fixture" x="713" y="243" width="57" height="21" rx="0" style="fill:#F4F4F9"></rect><text class="lbl lbl-s" x="741" y="254" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">CL</text><rect class="fixture" x="770" y="243" width="43" height="21" rx="0" style="fill:#F4F4F9"></rect><text class="lbl lbl-s" x="791" y="254" text-anchor="middle" dominant-baseline="central" style="font-size:6.12px">CL</text><line class="split" x1="770" y1="265" x2="770" y2="350"></line><circle class="sym" cx="831" cy="194" r="4"></circle><path class="sym" d="M827 194H835M831 190V198"></path><circle class="sym" cx="671" cy="221" r="4.2"></circle><path class="sym" d="M668.06 223.94L673.94 218.06"></path><circle class="sym" cx="719.5" cy="341" r="4.2"></circle><path class="sym" d="M716.56 343.94L722.44 338.06"></path><circle class="sym" cx="820" cy="341" r="4.2"></circle><path class="sym" d="M817.06 343.94L822.94 338.06"></path><line class="wl wl--ext" x1="658.776" y1="161" x2="680" y2="161"></line><line class="wl wl--ext" x1="716" y1="161" x2="809" y2="161"></line><line class="wl wl--ext" x1="826" y1="161" x2="849" y2="161"></line><line class="wl wl--ext" x1="869" y1="161" x2="881.224" y2="161"></line><line class="wl wl--ext" x1="658.776" y1="354" x2="690" y2="354"></line><line class="wl wl--ext" x1="749" y1="354" x2="790" y2="354"></line><line class="wl wl--ext" x1="849" y1="354" x2="881.224" y2="354"></line><line class="wl wl--ext" x1="660" y1="159.776" x2="660" y2="280"></line><line class="wl wl--ext" x1="660" y1="316" x2="660" y2="355.224"></line><line class="wl wl--ext" x1="880" y1="159.776" x2="880" y2="192"></line><line class="wl wl--ext" x1="880" y1="210" x2="880" y2="280"></line><line class="wl wl--ext" x1="880" y1="316" x2="880" y2="355.224"></line><line class="wl" x1="756" y1="159.992" x2="756" y2="217.008"></line><line class="wl" x1="797" y1="159.992" x2="797" y2="217.008"></line><line class="wl" x1="838" y1="159.992" x2="838" y2="208"></line><line class="wl" x1="838" y1="230" x2="838" y2="244.008"></line><line class="wl" x1="795.992" y1="201" x2="805" y2="201"></line><line class="wl" x1="825" y1="201" x2="839.008" y2="201"></line><line class="wl" x1="658.992" y1="243" x2="690" y2="243"></line><line class="wl" x1="709" y1="243" x2="816" y2="243"></line><line class="wl" x1="835" y1="243" x2="881.008" y2="243"></line><rect class="win" x="680" y="159.272" width="36" height="3.456"></rect><line class="win-c" x1="680" y1="161" x2="716" y2="161"></line><rect class="win" x="809" y="159.272" width="17" height="3.456"></rect><line class="win-c" x1="809" y1="161" x2="826" y2="161"></line><rect class="win" x="849" y="159.272" width="20" height="3.456"></rect><line class="win-c" x1="849" y1="161" x2="869" y2="161"></line><rect class="win" x="658.272" y="280" width="3.456" height="36"></rect><line class="win-c" x1="660" y1="280" x2="660" y2="316"></line><rect class="win" x="878.272" y="192" width="3.456" height="18"></rect><line class="win-c" x1="880" y1="192" x2="880" y2="210"></line><rect class="win" x="878.272" y="280" width="3.456" height="36"></rect><line class="win-c" x1="880" y1="280" x2="880" y2="316"></line><rect class="win" x="690" y="352.272" width="59" height="3.456"></rect><line class="win-c" x1="690" y1="354" x2="749" y2="354"></line><rect class="win" x="790" y="352.272" width="59" height="3.456"></rect><line class="win-c" x1="790" y1="354" x2="849" y2="354"></line><line class="leaf" x1="690" y1="243" x2="690" y2="262"></line><path class="arc" d="M690 262A19 19 0 0 0 709 243"></path><line class="leaf" x1="835" y1="243" x2="835" y2="262"></line><path class="arc" d="M835 262A19 19 0 0 1 816 243"></path><line class="leaf" x1="825" y1="201" x2="825" y2="221"></line><path class="arc" d="M825 221A20 20 0 0 1 805 201"></path><line class="leaf" x1="838" y1="208" x2="860" y2="208"></line><path class="arc" d="M860 208A22 22 0 0 1 838 230"></path>
+      </svg></template>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js"></script>
+<script src="js/proto.js?v=1"></script>
+</body>
+</html>
