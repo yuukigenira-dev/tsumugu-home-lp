@@ -129,7 +129,6 @@
       <h2 class="h-serif" id="info-title">みまもりの家<br>モデルハウスOPEN</h2>
       <p class="info__feature">「キッチンから、ぜんぶ見える家」</p>
       <p class="section-lead">新潟市中央区美沢台に、つむぐホームのモデルハウス「みまもりの家」がOPEN</p>
-      <p class="cta-row"><a class="btn btn--primary" href="#reserve" data-main-cta>見学を予約する</a></p>
     </div>
 
     <div class="info-band"><span>INFORMATION</span></div>
@@ -517,6 +516,7 @@
   <div class="inner">
     <p class="eyebrow">RESERVATION</p>
     <h2 class="h-serif" id="reserve-title">見学のご予約</h2>
+        <p class="section-lead">前日までご予約を受け付けています。ご予約なしでもご参加いただけます。</p>
     <div class="perk" role="group" aria-label="ご予約来場特典">
       <div class="perk__badge-wrap"><div class="perk__badge"><small>ご予約来場特典</small><b>QUOカード</b><strong>500円分</strong><em>プレゼント！</em></div><picture class="perk__card-pic">
         <source type="image/webp" srcset="assets/card-ribbon.webp, assets/card-ribbon-2x.webp 2x">
@@ -531,9 +531,6 @@
       </div>
       <!-- フォームと電話番号（.tel-line）がすぐ下にあるため、ボタン・電話は省略 -->
     </div>
-    <p class="section-lead">前日までご予約を受け付けています。ご予約なしでもご参加いただけます。</p>
-    <p class="tel-line">お電話でのご予約：<a href="tel:0252113233">TEL 025-211-3233</a><small>（受付 10:00〜17:00）</small></p>
-
     <!-- action="#" はダミー。送信先は js/main.js の FORM_ENDPOINT を差し替えてください -->
     <form class="form" id="reserve-form" action="#" method="post" novalidate>
       <div class="form__step" data-step="input">
@@ -651,11 +648,11 @@
 <!-- スマホ用 固定予約バー（フォーム表示中は非表示） -->
 <nav class="sticky-bar" aria-label="予約">
   <div class="sticky-bar__inner">
-    <a class="sticky-bar__tel" href="tel:0252113233"><span aria-hidden="true">☎</span> 電話</a>
     <a class="sticky-bar__reserve" href="#reserve">
       <span class="sticky-bar__cluster">
         <span class="sticky-bar__txt-wrap">
-          <span class="sticky-bar__reserve-txt">見学予約<small>来場でQUOカード500円分</small></span>
+          <span class="sticky-bar__reserve-txt">見学予約する</span>
+                  <span class="sticky-bar__reserve small"><small>もれなくQUOカード500円分</small></span>
           <picture class="sticky-bar__card-pic">
             <source type="image/webp" srcset="assets/card-ribbon.webp, assets/card-ribbon-2x.webp 2x">
             <img class="sticky-bar__card" src="assets/card-ribbon.png" srcset="assets/card-ribbon.png, assets/card-ribbon-2x.png 2x" width="240" height="164" alt="" aria-hidden="true">
