@@ -54,17 +54,17 @@ section{padding-block:clamp(56px,13vw,96px)}
 .eyebrow{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.24em;color:var(--olive-dark);margin-bottom:10px}
 .eyebrow::before{content:"";display:inline-block;width:22px;height:2px;background:var(--mustard);vertical-align:middle;margin-right:10px}
 .eyebrow--light{color:var(--olive-dark)}
-.h-serif{font-family:var(--serif);font-weight:600;line-height:1.5;letter-spacing:.06em;font-size:clamp(24px,6.4vw,34px);margin-bottom:20px}
-.section-lead{color:var(--ink-2);margin-bottom:28px}
-.sub-title{font-family:var(--serif);font-weight:600;font-size:20px;margin:40px 0 12px;padding-left:12px;border-left:4px solid var(--olive)}
+.h-serif{font-family:var(--serif);font-weight:600;line-height:1.5;letter-spacing:.06em;font-size:clamp(24px,6.4vw,34px);margin-bottom:5px}
+.section-lead{color:var(--ink-2);margin-bottom:10px}
+.sub-title{font-family:var(--serif);font-weight:600;font-size:26px;margin:40px 0 12px;padding-left:12px;border-left:4px solid var(--olive)}
 .note{font-size:13px;color:var(--ink-2);margin-top:16px;line-height:1.7}
 .accent{color:var(--mustard-dark)}
 p + p{margin-top:1em}
 
 /* ---------- ボタン ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:56px;padding:0 28px;border-radius:999px;font:700 16px/1.2 var(--sans);letter-spacing:.08em;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .15s,background .15s}
-.btn--primary{background:var(--cta);color:var(--on-cta)}
-.btn--primary:hover{background:var(--cta-hover)}
+.btn--primary{background:#ff8f85;color:var(--on-cta)}
+.btn--primary:hover{background:#ffc0ba;}
 .btn--primary:active{transform:translateY(1px)}
 .btn--ghost{background:#fff;color:var(--ink);border-color:var(--ink-2)}
 .btn--block{width:100%}
@@ -166,7 +166,7 @@ p + p{margin-top:1em}
 /* =========================================================
    08 見学会のご案内・特典（オリーブ帯）
    ========================================================= */
-.benefit{background:var(--olive-soft);color:var(--ink)}
+.benefit{background:#c5d48a;color:var(--ink)}
 .benefit .eyebrow::before{background:var(--mustard)}
 .event-date{background:#fff;color:var(--ink);border-radius:var(--radius);padding:22px;margin-bottom:24px;text-align:center}
 .event-date__days{font-family:var(--serif);font-weight:700;font-size:clamp(17px,4.6vw,22px);line-height:1.6}
@@ -186,7 +186,7 @@ p + p{margin-top:1em}
 .also{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin:28px 0;font-size:14px}
 .also p{margin:0}
 /* ラベルの中心を見出し「スマートホーム説明会」1行目の字面中心に合わせる：見出し行(14px×1.85)の中心 − ラベル高(12px×1.85+パディング8px+枠2px)の半分 */
-.also .also__label{margin-top:calc(14px * 1.85 / 2 - (12px * 1.85 + 10px) / 2);border:1px solid var(--olive-dark);color:var(--olive-dark);padding:4px 8px;font-weight:700;font-size:12px;writing-mode:horizontal-tb}
+.also .also__label{margin-top:calc(14px * 1.85 / 2 - (12px * 1.85 + 10px) / 2);border:1px solid var(--olive-dark);color:#3a3731;padding:4px 8px;font-weight:700;font-size:12px;writing-mode:horizontal-tb}
 .benefit .btn{width:100%}
 
 /* =========================================================
@@ -205,7 +205,7 @@ p + p{margin-top:1em}
 /* =========================================================
    10 アクセス
    ========================================================= */
-.access{background:var(--cream)}
+.access{background:#ddb05b78;}
 .access__place{font-weight:700;margin-bottom:14px}
 .access-map{margin:0}
 .access-map__frame{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px;overflow:hidden}
@@ -216,7 +216,7 @@ p + p{margin-top:1em}
 .access-map__btn:hover{background:var(--olive-soft)}
 .route{margin-top:20px}
 .route div{display:grid;grid-template-columns:4.2em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.route dt{font-weight:700;color:var(--olive-dark);background:var(--olive-soft);border-radius:6px;text-align:center;align-self:start;font-size:13px;padding:2px 0}
+.route dt{font-weight:700;color:var(--olive-dark);background:#fff;border-radius:6px;text-align:center;align-self:start;font-size:13px;padding:2px 0}
 
 /* =========================================================
    11 予約フォーム
@@ -294,23 +294,23 @@ p + p{margin-top:1em}
   background:#F8F6F0;box-shadow:0 -2px 10px rgba(58,55,49,.08);
   overflow:visible;transition:transform .25s ease
 }
-.sticky-bar__inner{display:grid;grid-template-columns:91px 1fr;gap:var(--bar-gap);align-items:center;
+.sticky-bar__inner{display:grid;grid-template-columns:1fr;gap:var(--bar-gap);align-items:center;
   width:100%;max-width:600px;overflow:visible}
 .sticky-bar a{display:flex;align-items:center;justify-content:center;height:var(--pill-h);min-height:var(--pill-h);
   border-radius:999px;text-decoration:none;font-weight:700;letter-spacing:.06em;overflow:visible}
 .sticky-bar__tel{background:#fff;border:2px solid var(--olive-dark);color:var(--olive-dark);font-size:14px;letter-spacing:.08em}
-.sticky-bar a.sticky-bar__reserve{position:relative;overflow:visible;background:var(--cta);color:var(--on-cta);line-height:1.15;
-  padding:2.5px 9.8% 0 0;justify-content:center;align-items:flex-start;
+.sticky-bar a.sticky-bar__reserve{position:relative;overflow:visible;background:#ff8f85;color:var(--on-cta);line-height:1.15;
+  padding: 0;justify-content: center;align-items: center;width:50%;justify-self: center;height: 54px;;
   /* 2行テキストは見本どおりピル上寄り。中心はゴールド中央よりわずかに左（見本 4.9%） */}
 .sticky-bar__cluster{display:inline-flex;align-items:center;justify-content:center;overflow:visible}
 .sticky-bar__txt-wrap{position:relative;display:inline-block;overflow:visible}
 .sticky-bar__reserve-txt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--txt-gap);
-  line-height:1.15;font-size:var(--title-size);font-weight:900;letter-spacing:.06em}
-.sticky-bar__reserve small{font-size:var(--sub-size);font-weight:900;letter-spacing:.02em}
+  line-height:1.15;font-weight:900;letter-spacing:.06em;font-size:19px;}
+.sticky-bar__reserve small{font-size:0.7em;letter-spacing:.02em}
 .sticky-bar__card-pic{position:absolute;left:100%;top:50%;z-index:1;height:var(--card-h);width:auto;line-height:0;
   pointer-events:none;margin-left:calc(var(--card-gap) + var(--card-rot-inset));
-  transform:translateY(calc(-50% - var(--card-lift))) rotate(var(--card-rot));
-  transform-origin:center center;filter:drop-shadow(0 1px 2px rgba(58,55,49,.18))}
+transform: translateY(calc(-50% - 4px)) rotate(13deg);
+transform-origin:center center;filter:drop-shadow(0 1px 2px rgba(58,55,49,.18))}
 .sticky-bar__card{display:block;height:var(--card-h);width:auto;max-width:none;pointer-events:none}
 .sticky-bar.is-hidden{transform:translateY(110%)}
 
@@ -403,7 +403,7 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 .quick__perk{background:#FBF1D9!important;border-color:#E6CF98!important}
 .quick__perk strong{color:var(--mustard-dark)}
 .cta-row{margin-top:28px;text-align:center}
-.cta-row .btn{width:100%;max-width:420px}
+.cta-row .btn{width:100%;max-width:300px}
 
 /* ---------- 04 3つの魅力（アイコン付き） ---------- */
 .charms{background:#fff}
@@ -447,8 +447,8 @@ html{scroll-padding-top:calc(var(--hdr) + 8px)}
 .snow__icon{color:var(--olive-dark)}
 .spec-cards{display:grid;gap:16px;margin-top:28px}
 .spec-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.03)}
-.spec-card header{display:flex;align-items:center;gap:12px;background:var(--olive-soft);color:var(--ink);padding:12px 16px}
-.spec-card h3{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.08em}
+.spec-card header{display:flex;align-items:center;gap:12px;background:#ddb05b;color:var(--ink);padding:12px 16px}
+.spec-card h3{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.08em}
 .spec-card__icon{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--olive-dark);border:1.5px solid var(--olive);display:grid;place-items:center;flex:none}
 .spec-card__icon .icon{width:26px;height:26px}
 .sp{padding:4px 16px 8px}
